@@ -1,10 +1,10 @@
-Robot framework PageObjectLibrary Tutorial
+# Robot framework PageObjectLibrary Tutorial
 
 Before starting, make sure you have installed the library with the following command:
 
     $ pip install --upgrade robotframework-pageobjectlibrary
 
-# Overview
+## Overview
 
 This tutorial covers how to write a couple of page objects for testing the login
 page here: https://the-internet.herokuapp.com/login
@@ -13,7 +13,7 @@ This page has two fields where you can enter a username and a password, and a
 button for logging in. We will write a test that goes to this page, logs in, and 
 verifies that logging in was successful.
 
-# Step 1 - Let's get organized
+## Step 1 - Let's get organized
 
 For this demo we're going to need to create one test suite file and two page objects. 
 We want to keep these in separate directories, so the first step is to create one folder 
@@ -28,7 +28,7 @@ and `results`. The resultant file structure should look like this:
     |-- results
     `-- tests
     
-# Step 1 - Write the test
+## Step 2 - Write the test
 
 Next, we're going to create our test. Using the editor of your choice, create a file
 named `tests/login.robot`. For the sake of clarity this tutorial will use the pipe
@@ -47,19 +47,25 @@ separated format, but you're free to use whichever robot format you prefer.
 
     *** Test Cases ***
     | Valid Login
-    | | [Documentation]
-    | | ... | Verify that we can successfully log in to the internet
-    | | Go to page | LoginPage
+    | | [Documentation] | Verify that we can successfully log in to the internet
+    | | [Setup]         | Go to page | LoginPage
+    | | 
     | | Enter username | tomsmith
     | | Enter password | SuperSecretPassword!
     | | Click the login button
     | | The current page should be | SecureAreaPage
 
-## Create the LoginPage page object
+Notice how there isn't any selenium code in the test. With the exception of a 
+bit of overhead for getting started, the entire test is nothing but 
+actual testing code.
+
+## Step 3 - Create the LoginPage page object
 
 Next, we need to create the page object for the login page. Create 
 a file in the `resources` folder with the name `LoginPage.py` (case
-is important!). 
+is important!). Note: except for the fact this inherits from 
+`PageObjectLibrary.PageObject`, this is a standard 
+[robot framework keyword library](http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#id208) 
 
 This class will need to define the following three keywords from 
 our test: `Enter username`, `Enter password` and `Click the login button`
@@ -117,7 +123,7 @@ Place the following in that file:
             with self._wait_for_page_refresh():
                 form.submit()
 
-## Create the SecureAreaPage page object
+## Step 4 - Create the SecureAreaPage page object
 
 Since our test verifies that a correct username/password redirects to
 the correct page, we need to implement an object for that page, too. 
@@ -144,7 +150,7 @@ to that file:
                 raise Exception(message)
             return True
 
-## Review our work
+## Step 5 - Review our work
 
 Our folder structure should now look like this:
 
@@ -157,7 +163,7 @@ Our folder structure should now look like this:
         |-- SecureAreaPage.py
         `-- login.robot
 
-## Run the test
+## Step 6 - Run the test
 
 To run the test, we must tell robot where to find the page object classes. 
 We can do that with the `--pythonpath` option. We also want to redirect
