@@ -9,7 +9,7 @@ Before starting, make sure you have installed the library with the following com
 This tutorial covers how to write a couple of page objects for testing the login
 page here: https://the-internet.herokuapp.com/login
 
-[loginpage](/images/the-internet-login.png)
+[loginpage](images/the-internet-login.png)
 
 This page has two fields where you can enter a username and a password, and a 
 button for logging in. We will write a test that goes to this page, logs in, and 
