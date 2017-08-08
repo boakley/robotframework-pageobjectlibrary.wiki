@@ -169,7 +169,7 @@ Our folder structure should now look like this:
 
 To run the test, we must tell robot where to find the page object classes. 
 We can do that with the `--pythonpath` option. We also want to redirect
-the resports and lots to the `results` folder. 
+the reports and logs to the `results` folder. 
 
 Run the following command at a command prompt:
 
