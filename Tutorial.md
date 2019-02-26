@@ -94,7 +94,7 @@ Place the following in that file:
             # of this function. Instead, we'll check the page
             # location, and raise an appropriate error if
             # we are not on the correct page
-            location = self.se2lib.get_location()
+            location = self.selib.get_location()
             if not location.endswith(self.PAGE_URL):
                 message = "Expected location to end with " + \
                           self.PAGE_URL + " but it did not"
@@ -103,11 +103,11 @@ Place the following in that file:
 
         def enter_username(self, username):
             """Type the given text into the username field """
-            self.se2lib.input_text(self.locator.username, username)
+            self.selib.input_text(self.locator.username, username)
 
         def enter_password(self, password):
             """Type the given text into the password field"""
-            self.se2lib.input_text(self.locator.password, password)
+            self.selib.input_text(self.locator.password, password)
 
         def click_the_login_button(self):
             """Clicks the submit button on the form
@@ -116,7 +116,7 @@ Place the following in that file:
             functions for submitting the form
             """
 
-            form = self.browser.find_element_by_xpath("//form[@id='%s']" % self.locator.form_id)
+            form = self.driver.find_element_by_xpath("//form[@id='%s']" % self.locator.form_id)
 
             # since this action causes the page to be refreshed, wrap
             # this in a context manager so it does't return until the
@@ -145,7 +145,7 @@ to that file:
             # so we can't rely on the default implementation
             # of this function. Instead, we'll check the page
             # location:
-            location = self.se2lib.get_location()
+            location = self.selib.get_location()
             if not location.endswith(self.PAGE_URL):
                 message = "Expected location to end with " + \
                           self.PAGE_URL + " but it did not"
